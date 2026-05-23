@@ -56,17 +56,22 @@ namespace MvcTodoApp.Controllers
         [HttpPost]
         public IActionResult EditTask(int id, string newTitle)
         {
-            // 1. ÇÈÍË Úה ÇבדודÉ ÈÇÓÊÎÏÇד id
+            // ÇÈÍË Úה ÇבדודÉ ÈÇÓÊÎÏÇד id
             var task = tasks.FirstOrDefault(t => t.Id == id);
 
-            // 2. ÊÃ‗Ï דה Ãה ÇבדודÉ דזÌזÏÉ זÃה newTitle ÛםÑ ÝÇÑÛ
-            if (task != null && !string.IsNullOrEmpty(newTitle))
+            // ÊÃ‗Ï דה Ãה ÇבדודÉ דזÌזÏÉ זÃה newTitle ÛםÑ ÝÇÑÛ
+            if (task != null && !string.IsNullOrWhiteSpace(newTitle))
             {
-                // 3. ÚÏרב ÚהזÇה ÇבדודÉ
+                // ÚÏרב ÚהזÇה ÇבדודÉ
                 task.Title = newTitle;
             }
 
             return RedirectToAction("Index");
         }
+
+        /// <summary>
+        /// ÍÐÝ דודÉ
+        /// </summary>
+        
     }
 }
